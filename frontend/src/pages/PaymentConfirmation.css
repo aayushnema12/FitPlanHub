@@ -1,0 +1,337 @@
+.confirmation-page {
+  min-height: calc(100vh - 80px);
+  padding: 3rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark-bg);
+}
+
+.confirmation-container {
+  max-width: 700px;
+  width: 100%;
+  text-align: center;
+}
+
+.success-icon {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.checkmark-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-blue-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: scaleIn 0.5s ease-out;
+}
+
+.checkmark {
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.confirmation-container h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.confirmation-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+.confirmation-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.detail-card {
+  background: var(--dark-card);
+  border-radius: 12px;
+  padding: 2rem;
+  border: 1px solid var(--border-dark);
+  text-align: left;
+}
+
+.detail-card h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.detail-value {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.detail-value.price {
+  color: var(--accent-blue);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.confirmation-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-view-plan,
+.btn-go-feed {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  transition: all 0.3s;
+}
+
+.btn-view-plan {
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-blue-dark) 100%);
+  color: white;
+  box-shadow: 0 2px 10px rgba(74, 158, 255, 0.25);
+}
+
+.btn-view-plan:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(74, 158, 255, 0.4);
+}
+
+.btn-go-feed {
+  background: var(--dark-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-dark);
+}
+
+.btn-go-feed:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+@media (max-width: 768px) {
+  .confirmation-container h1 {
+    font-size: 1.6rem;
+  }
+
+  .confirmation-actions {
+    flex-direction: column;
+  }
+
+  .btn-view-plan,
+  .btn-go-feed {
+    width: 100%;
+  }
+}
+
+/* Print Receipt Button */
+.btn-print-receipt {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  transition: all 0.3s;
+  background: var(--dark-bg);
+  color: var(--accent-blue);
+  border: 1px solid var(--accent-blue);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-print-receipt:hover {
+  background: rgba(0, 212, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.2);
+}
+
+/* Printable Receipt Styles */
+.printable-receipt {
+  display: none;
+  /* Hidden on screen */
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .confirmation-page {
+    background: white;
+    padding: 0;
+    margin: 0;
+    align-items: flex-start;
+  }
+
+  .printable-receipt {
+    display: block;
+    visibility: visible;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 2rem;
+    color: black;
+    background: white;
+  }
+
+  .printable-receipt * {
+    visibility: visible;
+  }
+
+  .receipt-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #000;
+    padding-bottom: 1rem;
+  }
+
+  .receipt-header h1 {
+    font-size: 2rem;
+    margin: 0;
+    color: #000;
+    letter-spacing: 2px;
+  }
+
+  .receipt-header p {
+    margin: 0.5rem 0 0;
+    color: #666;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .receipt-body {
+    margin-bottom: 2rem;
+  }
+
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .receipt-label {
+    font-weight: 600;
+    color: #444;
+  }
+
+  .receipt-value {
+    font-weight: 700;
+    color: #000;
+    text-align: right;
+  }
+
+  .receipt-divider {
+    border: none;
+    border-top: 1px dashed #ccc;
+    margin: 1rem 0;
+  }
+
+  .receipt-section-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.5px;
+  }
+
+  .receipt-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid #000;
+  }
+
+  .receipt-total-row .receipt-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #000;
+  }
+
+  .receipt-total-row .receipt-total-value {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #000;
+  }
+
+  .receipt-footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: #666;
+    font-size: 0.85rem;
+    border-top: 1px dotted #ccc;
+    padding-top: 1rem;
+  }
+
+  .receipt-footer p {
+    margin: 0.2rem 0;
+  }
+
+  .website-url {
+    font-weight: 600;
+    color: #000;
+  }
+}
